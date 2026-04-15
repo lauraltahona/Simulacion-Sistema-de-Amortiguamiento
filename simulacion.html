@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Suspensión de Coche</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Simulador de Suspensión de Coche</h1>
+        <canvas id="animationCanvas" width="900" height="320"></canvas>
+        <canvas id="graphCanvas" width="900" height="220"></canvas>
+
+        <div class="controls">
+            <div class="slider-group">
+                <label>Masa del coche (kg): <span id="massValue" class="value">5.0</span></label>
+                <input type="range" id="massSlider" min="1" max="20" step="0.1" value="5">
+            </div>
+
+            <div class="slider-group">
+                <label>Constante del resorte k (N/m): <span id="kValue" class="value">50</span></label>
+                <input type="range" id="kSlider" min="10" max="200" step="1" value="50">
+            </div>
+
+            <div class="slider-group">
+                <label>Amortiguamiento b (Ns/m): <span id="bValue" class="value">2.0</span></label>
+                <input type="range" id="bSlider" min="0" max="30" step="0.1" value="2">
+            </div>
+
+            <div class="slider-group">
+                <label>Altura del resalto (m): <span id="bumpValue" class="value">1.0</span></label>
+                <input type="range" id="bumpSlider" min="0.5" max="2" step="0.1" value="1">
+            </div>
+
+            <div class="buttons">
+                <button id="playBtn">▶ Iniciar Simulación</button>
+                <button id="resetBtn"> Reiniciar</button>
+            </div>
+
+            <div class="info">
+                <div class="info-item">
+                    <strong>ωₙ:</strong> <span id="wnValue">3.16 rad/s</span>
+                </div>
+                <div class="info-item">
+                    <strong>ζ:</strong> <span id="zetaValue">0.13</span>
+                </div>
+                <div class="info-item">
+                    <strong>Estado:</strong> <span id="stateValue" style="color:#ffcc00;">SUBAMORTIGUADO</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <strong>Gráfica:</strong> Verde = Posición del chasis  Rojo = Altura del resalto
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
